@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Real Satellite Speed</string>
+    <string name="action_settings">Settings</string>
+    <string name="alarm">Alarm</string>
+    <string name="set_alarm">Enable Alarm</string>
+    <string name="max_real_speed">Max Real Speed:</string>
+</resources>

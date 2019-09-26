@@ -1,0 +1,20 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.example.realsatellitespeed.MainActivity">
+
+    <item
+        android:id="@+id/action_speed"
+        android:icon="@drawable/menu_action_speed"
+        android:orderInCategory="1"
+        android:title="Speed"
+        android:iconTint="@color/White"
+        app:showAsAction="ifRoom|withText" />
+    <item
+        android:id="@+id/action_alarm"
+        android:icon="@drawable/menu_action_alarm"
+        android:orderInCategory="2"
+        android:title="Alarm"
+        android:iconTint="@color/Red"
+        app:showAsAction="ifRoom|withText" />
+</menu>

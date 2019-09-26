@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/constraintLayoutSpeed"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#032F6D"
+    tools:context=".SpeedDisplayFragment">
+
+    <TextView
+        android:id="@+id/textViewSpeed"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="86dp"
+        android:layout_marginTop="44dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:autoSizeMaxTextSize="200sp"
+        android:autoSizeMinTextSize="6sp"
+        android:autoSizeTextType="uniform"
+        android:fontFamily="sans-serif"
+        android:maxLines="1"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="200sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="100.0" />
+
+    <TextView
+        android:id="@+id/textViewAltitude"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:fontFamily="sans-serif"
+        android:textAlignment="viewStart"
+        android:textColor="@color/White"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Altitude: 462m" />
+
+    <co.ceryle.radiorealbutton.RadioRealButtonGroup
+        android:id="@+id/radioRealButtonGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:elevation="2dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:rrbg_animateTexts_enter="overshoot"
+        app:rrbg_animateTexts_enterDuration="500"
+        app:rrbg_backgroundColor="@color/White"
+        app:rrbg_bottomLineColor="@color/DarkGray"
+        app:rrbg_bottomLineSize="2dp"
+        app:rrbg_checkedPosition="0"
+        app:rrbg_dividerColor="@color/LightGrey"
+        app:rrbg_dividerPadding="10dp"
+        app:rrbg_dividerRadius="0dp"
+        app:rrbg_dividerSize="1dp"
+        app:rrbg_enableDeselection="false"
+        app:rrbg_radius="0dp"
+        app:rrbg_selectorAboveOfBottomLine="true"
+        app:rrbg_selectorColor="@color/LightBlue"
+        app:rrbg_selectorFullSize="true"
+        app:rrbg_selectorSize="4dp">
+
+        <co.ceryle.radiorealbutton.RadioRealButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:rrb_drawableHeight="48dp"
+            app:rrb_drawableWidth="48dp"
+            app:rrb_text="Km / h"
+            app:rrb_textStyle="italic"
+            app:rrb_textTypeface="serif" />
+
+        <co.ceryle.radiorealbutton.RadioRealButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:rrb_drawableHeight="48dp"
+            app:rrb_drawableWidth="48dp"
+            app:rrb_text="Miles / h"
+            app:rrb_textStyle="italic"
+            app:rrb_textTypeface="serif" />
+
+        <co.ceryle.radiorealbutton.RadioRealButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:rrb_drawableHeight="48dp"
+            app:rrb_drawableWidth="48dp"
+            app:rrb_text="m / s"
+            app:rrb_textStyle="italic"
+            app:rrb_textTypeface="serif" />
+    </co.ceryle.radiorealbutton.RadioRealButtonGroup>
+
+</android.support.constraint.ConstraintLayout>

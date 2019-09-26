@@ -1,0 +1,41 @@
+{
+  "project_info": {
+    "project_number": "982195570577",
+    "firebase_url": "https://real-satellite-speed-android.firebaseio.com",
+    "project_id": "real-satellite-speed-android",
+    "storage_bucket": "real-satellite-speed-android.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:982195570577:android:6e1f0055b9b67c7cf8bc30",
+        "android_client_info": {
+          "package_name": "com.nenawapiswcorp.realsatellitespeed"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "982195570577-ojm8lbsl7joore3rkmmgjgopq6g486rv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUTB_LdVexcwex-ytez8zFcq4C8EfKnn8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "982195570577-ojm8lbsl7joore3rkmmgjgopq6g486rv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-2234749939542398~2127254139"
+    }
+  ],
+  "configuration_version": "1"
+}
