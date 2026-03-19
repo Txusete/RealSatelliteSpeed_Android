@@ -1,24 +1,35 @@
 package com.nenawapiswcorp.realsatellitespeed;
 
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
 
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
-
+/**
+ * Adapter that manages the two main fragments: Speed and Alarm views
+ */
 public class TabPagerAdapter extends FragmentPagerAdapter {
-    int tabCount;
+    // MARK: - Constants
+    private static final int TAB_SPEED = 0;
+    private static final int TAB_ALARM = 1;
 
-    public TabPagerAdapter(FragmentManager fm, int numberOfTabs) {
-        super(fm);
+    // MARK: - Properties
+    private final int tabCount;
+
+    // MARK: - Lifecycle
+
+    public TabPagerAdapter(FragmentManager fragmentManager, int numberOfTabs) {
+        super(fragmentManager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
         this.tabCount = numberOfTabs;
     }
 
+    // MARK: - FragmentPagerAdapter Implementation
+
     @Override
     public Fragment getItem(int position) {
-        switch (position){
-            case 0:
+        switch (position) {
+            case TAB_SPEED:
                 return new SpeedDisplayFragment();
-            case 1:
+            case TAB_ALARM:
                 return new AlarmFragment();
             default:
                 return null;

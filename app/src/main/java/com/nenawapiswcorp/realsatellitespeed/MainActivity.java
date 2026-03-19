@@ -2,17 +2,14 @@ package com.nenawapiswcorp.realsatellitespeed;
 
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.Snackbar;
-import android.support.design.widget.TabLayout;
-import android.support.v4.content.ContextCompat;
-import android.support.v4.graphics.drawable.DrawableCompat;
-import android.support.v4.view.PagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
-import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.DrawableCompat;
+import androidx.viewpager.widget.PagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+
 import android.view.Menu;
 import android.view.MenuItem;
 
@@ -20,99 +17,77 @@ import com.google.android.gms.ads.MobileAds;
 
 public class MainActivity extends AppCompatActivity {
 
-    ViewPager viewPager;
+    // MARK: - UI Components
+    private ViewPager viewPager;
+
+    // MARK: - Constants
+    private static final String GOOGLE_ADS_APP_ID = "ca-app-pub-2234749939542398~2127254139";
+    private static final int NUM_TABS = 2;
+    private static final int SPEED_TAB_INDEX = 0;
+    private static final int ALARM_TAB_INDEX = 1;
+
+    // MARK: - Lifecycle
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        MobileAds.initialize(this, "ca-app-pub-2234749939542398~2127254139");
+        setupGoogleAds();
+        setupToolbar();
+        setupViewPager();
+    }
 
+    // MARK: - Setup Methods
+
+    private void setupGoogleAds() {
+        MobileAds.initialize(this);
+    }
+
+    private void setupToolbar() {
         Toolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setLogo(R.drawable.logo_29x29);
         setSupportActionBar(toolbar);
-
-
-
-        configureTabLayout();
     }
 
-    private void configureTabLayout() {
-        // to work with a tablayout
-//        TabLayout tabLayout = findViewById(R.id.tab_layout);
-//
-//        tabLayout.addTab(tabLayout.newTab().setText("Speed"));
-//        tabLayout.addTab(tabLayout.newTab().setText("Alarm"));
-//
-//        final ViewPager viewPager = findViewById(R.id.viewPager);
-//        final PagerAdapter pagerAdapter = new TabPagerAdapter(getSupportFragmentManager(),tabLayout.getTabCount());
-//
-//        viewPager.setAdapter(pagerAdapter);
-//        viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
-//        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-//            @Override
-//            public void onTabSelected(TabLayout.Tab tab) {
-//                viewPager.setCurrentItem(tab.getPosition());
-//            }
-//
-//            @Override
-//            public void onTabUnselected(TabLayout.Tab tab) {
-//
-//            }
-//
-//            @Override
-//            public void onTabReselected(TabLayout.Tab tab) {
-//
-//            }
-//        });
-
-//        TabLayout tabLayout = findViewById(R.id.tab_layout);
-//
-//        tabLayout.addTab(tabLayout.newTab().setText("Speed"));
-//        tabLayout.addTab(tabLayout.newTab().setText("Alarm"));
-
-        //to work with the menu toolbar
+    private void setupViewPager() {
         viewPager = findViewById(R.id.viewPager);
-        final PagerAdapter pagerAdapter = new TabPagerAdapter(getSupportFragmentManager(),2);
-
+        PagerAdapter pagerAdapter = new TabPagerAdapter(getSupportFragmentManager(), NUM_TABS);
         viewPager.setAdapter(pagerAdapter);
-        viewPager.setCurrentItem(0);
-
-
+        viewPager.setCurrentItem(SPEED_TAB_INDEX);
     }
+
+    // MARK: - Menu Management
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_main, menu);
+        styleMenuIcons(menu);
+        return true;
+    }
 
+    private void styleMenuIcons(Menu menu) {
         Drawable drawableAlarm = menu.findItem(R.id.action_alarm).getIcon();
         Drawable drawableSpeed = menu.findItem(R.id.action_speed).getIcon();
 
         drawableAlarm = DrawableCompat.wrap(drawableAlarm);
-        DrawableCompat.setTint(drawableAlarm, ContextCompat.getColor(this,R.color.Red));
+        DrawableCompat.setTint(drawableAlarm, ContextCompat.getColor(this, R.color.Red));
         menu.findItem(R.id.action_alarm).setIcon(drawableAlarm);
 
         drawableSpeed = DrawableCompat.wrap(drawableSpeed);
-        DrawableCompat.setTint(drawableSpeed, ContextCompat.getColor(this,R.color.White));
+        DrawableCompat.setTint(drawableSpeed, ContextCompat.getColor(this, R.color.White));
         menu.findItem(R.id.action_speed).setIcon(drawableSpeed);
-        return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
 
-        //noinspection SimplifiableIfStatement
         if (id == R.id.action_speed) {
-            viewPager.setCurrentItem(0);
+            viewPager.setCurrentItem(SPEED_TAB_INDEX);
             return true;
         } else if (id == R.id.action_alarm) {
-            viewPager.setCurrentItem(1);
+            viewPager.setCurrentItem(ALARM_TAB_INDEX);
             return true;
         }
 
