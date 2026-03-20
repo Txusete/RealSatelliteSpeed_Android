@@ -1,21 +1,34 @@
 # Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Preserve line numbers in stack traces for easier debugging
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# ── AppConfig (Application subclass, referenced by Manifest) ─────────────────
+-keep class com.nenawapiswcorp.realsatellitespeed.Tools.AppConfig { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
+# ── Google Mobile Ads / GMS ──────────────────────────────────────────────────
+-keep public class com.google.android.gms.ads.** { public *; }
+-keep public class com.google.ads.** { public *; }
+
+# ── Firebase ─────────────────────────────────────────────────────────────────
+-keep class com.google.firebase.** { *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+
+# ── RadioRealButton (JitPack) ─────────────────────────────────────────────────
+-keep class com.sdsmdg.harjot.** { *; }
+-dontwarn com.sdsmdg.harjot.**
+
+# ── AndroidX / Material ───────────────────────────────────────────────────────
+-keep class androidx.** { *; }
+-dontwarn androidx.**
+
+# ── Google UMP (User Messaging Platform / GDPR) ──────────────────────────────
+-keep class com.google.android.ump.** { *; }
+-dontwarn com.google.android.ump.**
+
+# ── Suppress common warnings ─────────────────────────────────────────────────
+-dontwarn org.xmlpull.**
 #-renamesourcefileattribute SourceFile

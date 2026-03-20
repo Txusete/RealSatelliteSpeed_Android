@@ -4,6 +4,8 @@ import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.nenawapiswcorp.realsatellitespeed.BuildConfig;
+
 public class AppConfig extends Application {
     private static AppConfig mInstance;
     private SharedPreferences sharedPreferences;
@@ -27,7 +29,9 @@ public class AppConfig extends Application {
     }
 
     // MARK: - Properties
-    private boolean productionMode = true;
+    // Automatically true in release builds, false in debug builds
+    private boolean productionMode = !BuildConfig.DEBUG;
+
 
     // MARK: - Lifecycle
     @Override
@@ -70,7 +74,9 @@ public class AppConfig extends Application {
         return productionMode;
     }
 
-    // MARK: - Setters
+    public void setProductionMode(boolean productionMode) {
+        this.productionMode = productionMode;
+    }
 
     /**
      * Unit selected on the control: 0 = km/h, 1 = miles/h, 2 = m/s
@@ -91,9 +97,6 @@ public class AppConfig extends Application {
         sharedPreferences.edit().putBoolean(Keys.SHOW_ADDS, showAdds).apply();
     }
 
-    public void setProductionMode(boolean productionMode) {
-        this.productionMode = productionMode;
-    }
 
     /**
      * Saves the current configuration (no-op — SharedPreferences.apply() persists automatically)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BottomNavigationView background: dark gradient matching the fragments -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:type="linear"
+        android:angle="90"
+        android:startColor="#CC010810"
+        android:endColor="#CC0A1638" />
+    <stroke
+        android:width="0.5dp"
+        android:color="#1AFFFFFF" />
+</shape>
+

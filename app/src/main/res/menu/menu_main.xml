@@ -17,4 +17,9 @@
         android:title="Alarm"
         android:iconTint="@color/Red"
         app:showAsAction="ifRoom|withText" />
+    <item
+        android:id="@+id/action_privacy"
+        android:orderInCategory="99"
+        android:title="@string/privacy_settings"
+        app:showAsAction="never" />
 </menu>

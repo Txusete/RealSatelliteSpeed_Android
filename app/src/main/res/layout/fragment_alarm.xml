@@ -1,58 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/constraintLayoutAlarm"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#032F6D"
+    android:background="@drawable/bg_night_gradient"
     tools:context=".AlarmFragment">
 
-
-    <Switch
-        android:id="@+id/switch1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:marqueeRepeatLimit="marquee_forever"
-        android:switchPadding="8dp"
-        android:text="@string/set_alarm"
-        android:textAllCaps="false"
-        android:textColor="@color/White"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
+    <!-- Main card (mirrors iOS mainCard) -->
     <LinearLayout
-        android:id="@+id/linearLayoutMaxSpeed"
-        android:layout_width="wrap_content"
+        android:id="@+id/mainCard"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="55dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/bg_main_card"
+        android:orientation="vertical"
+        android:padding="28dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/switch1">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.38">
 
-        <TextView
-            android:id="@+id/textView"
-            android:layout_width="wrap_content"
+        <!-- Header row: bell icon + title (mirrors iOS bellIcon + alarmTitleLabel) -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="0dp"
-            android:padding="16dp"
-            android:text="@string/max_real_speed"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <ImageView
+                android:id="@+id/bellIcon"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_bell"
+                android:tint="@color/White"
+                android:contentDescription="@string/alarm" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/speed_alarm"
+                android:textColor="@color/White"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <!-- Switch row: subtitle + toggle (mirrors iOS alarmSubtitleLabel + alarmSwitch) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif"
+                android:text="@string/alert_me_when_exceeding"
+                android:textColor="@color/White60"
+                android:textSize="14sp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switch1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                app:thumbTint="@color/White"
+                app:trackTint="@color/alarmBlue" />
+        </LinearLayout>
+
+        <!-- Separator (mirrors iOS separator) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="4dp"
+            android:background="#1AFFFFFF" />
+
+        <!-- Unit label (mirrors iOS speedUnitLabel) -->
+        <TextView
+            android:id="@+id/textViewAlarmUnit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:textColor="@color/White60"
+            android:textSize="16sp"
+            tools:text="km/h" />
+
+        <!-- Speed value + +/- controls (mirrors iOS speedValueLabel + minusButton + plusButton) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Minus button -->
+            <ImageButton
+                android:id="@+id/btnMinus"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn_minus"
+                android:src="@drawable/ic_minus"
+                android:tint="@color/White"
+                android:contentDescription="@string/decrease_speed" />
+
+            <!-- Speed value (mirrors iOS speedValueLabel, 72sp thin monospaced) -->
+            <TextView
+                android:id="@+id/textViewAlarmSpeed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-thin"
+                android:gravity="center"
+                android:textColor="@color/White"
+                android:textSize="72sp"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="24sp"
+                android:autoSizeMaxTextSize="72sp"
+                tools:text="100" />
+
+            <!-- Plus button -->
+            <ImageButton
+                android:id="@+id/btnPlus"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn_plus"
+                android:src="@drawable/ic_plus"
+                android:tint="@color/White"
+                android:contentDescription="@string/increase_speed" />
+        </LinearLayout>
+
+        <!-- Hidden number picker kept for legacy config read/write -->
         <NumberPicker
             android:id="@+id/numberPickerMaxSpeed"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:orientation="horizontal"
-            android:enabled="false"/>
+            android:visibility="gone" />
+
     </LinearLayout>
+    <!-- Banner spacer — always reserves space so card layout is never hidden -->
+    <View
+        android:id="@+id/adAlarmSpacer"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Ad banner container — bottom margin applied via code to respect bottom nav + gesture bar -->
+    <FrameLayout
+        android:id="@+id/adContainerAlarm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/adAlarmSpacer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

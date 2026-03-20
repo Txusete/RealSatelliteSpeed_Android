@@ -4,33 +4,27 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="false"
     tools:context=".MainActivity">
 
-    <com.google.android.material.appbar.AppBarLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:theme="@style/AppTheme.AppBarOverlay">
-
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:minHeight="?attr/actionBarSize"
-            android:theme="?attr/actionBarTheme"
-            android:backgroundTint="#032F6D"
-            app:logo="@drawable/logo_29x29"
-            app:title="Real Satellite Speed"
-            app:titleMarginStart="24dp" />
-
-    </com.google.android.material.appbar.AppBarLayout>
-
+    <!-- Full-screen ViewPager — fragments handle their own insets -->
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewPager"
-        android:layout_height="match_parent"
         android:layout_width="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        android:layout_height="match_parent" />
 
-    <include layout="@layout/content_main" />
+    <!-- Bottom navigation bar (mirrors iOS UITabBar) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_nav"
+        android:paddingBottom="0dp"
+        app:elevation="0dp"
+        app:itemIconTint="@color/tab_text_color"
+        app:itemTextColor="@color/tab_text_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_bottom_nav" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
